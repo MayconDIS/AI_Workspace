@@ -13,7 +13,6 @@ param(
 # Textos localizados
 $TxtTitle = "GERENCIADOR DE PLANOS DE ENERGIA"
 $TxtActive = if ($Language -eq "en") { "{0} (Active)" } else { "{0} (Ativo)" }
-$TxtBack = if ($Language -eq "en") { " Go Back to Main Menu                          " } else { " Voltar ao Menu Principal                          " }
 $TxtEnterChoice = if ($Language -eq "en") { "Choose the desired power plan: " } else { "Escolha o plano de energia desejado: " }
 $TxtChanging = if ($Language -eq "en") { "  Changing power plan to: {0}..." } else { "  Alterando plano para: {0}..." }
 $TxtSuccess = if ($Language -eq "en") { "  [OK] Power plan changed successfully!" } else { "  [OK] Plano de energia alterado com sucesso!" }
@@ -45,11 +44,19 @@ function Show-EnergyMenu {
         Clear-Host
         Write-Host "`n"
         Write-Host "  ┌────────────────────────────────────────────────────────┐" -ForegroundColor Cyan
-        Write-Host "  │              " -NoNewline -ForegroundColor Cyan
-        Write-Host "GERENCIADOR DE PLANOS DE ENERGIA" -NoNewline -ForegroundColor Cyan
-        Write-Host "            │" -ForegroundColor Cyan
+        
+        # Linha de Título Centrada Dinamicamente
+        $titleText = "GERENCIADOR DE PLANOS DE ENERGIA"
+        $paddingLeft = [Math]::Floor((56 - $titleText.Length) / 2)
+        $paddingRight = 56 - $titleText.Length - $paddingLeft
+        Write-Host "  │" -NoNewline -ForegroundColor Cyan
+        Write-Host (" " * $paddingLeft) -NoNewline
+        Write-Host $titleText -NoNewline -ForegroundColor Cyan
+        Write-Host (" " * $paddingRight) -NoNewline
+        Write-Host "│" -ForegroundColor Cyan
+        
         Write-Host "  ├────────────────────────────────────────────────────────┤" -ForegroundColor Cyan
-        Write-Host "  │                                                          │" -ForegroundColor Cyan
+        Write-Host ("  │" + (" " * 56) + "│") -ForegroundColor Cyan
 
         $plans = Get-PowerPlans
         $idx = 1
@@ -79,12 +86,20 @@ function Show-EnergyMenu {
             $idx++
         }
 
-        Write-Host "  │                                                          │" -ForegroundColor Cyan
+        Write-Host ("  │" + (" " * 56) + "│") -ForegroundColor Cyan
         Write-Host "  ├────────────────────────────────────────────────────────┤" -ForegroundColor Cyan
+        
+        # Linha de Saída/Voltar Centrada Dinamicamente
+        $backText = if ($Language -eq "en") { " Go Back to Main Menu" } else { " Voltar ao Menu Principal" }
+        $paddingBack = 49 - $backText.Length
+        if ($paddingBack -lt 0) { $paddingBack = 0 }
+        
         Write-Host "  │    " -NoNewline -ForegroundColor Cyan
         Write-Host "[0]" -NoNewline -ForegroundColor Red
-        Write-Host $TxtBack -NoNewline -ForegroundColor DarkGray
+        Write-Host $backText -NoNewline -ForegroundColor DarkGray
+        Write-Host (" " * $paddingBack) -NoNewline
         Write-Host "│" -ForegroundColor Cyan
+        
         Write-Host "  └────────────────────────────────────────────────────────┘" -ForegroundColor Cyan
         Write-Host "`n"
 
