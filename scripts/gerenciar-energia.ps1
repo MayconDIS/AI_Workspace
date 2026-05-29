@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
     Gerencia os planos de energia do Windows.
@@ -14,12 +14,14 @@ function Get-PowerPlans {
     foreach ($line in $output) {
         if ($line -match 'GUID.*?([0-9a-fA-F-]{36})\s*(?:\(([^)]+)\))?\s*(\*)?') {
             $guid = $Matches[1]
-            $name = if ($Matches[2]) { $Matches[2].Trim() } else { "Sem Nome" }
-            $isActive = if ($Matches[3]) { $true } else { $false }
-            $plans += [PSCustomObject]@{
-                GUID = $guid
-                Name = $name
-                IsActive = $isActive
+            $name = $Matches[2]
+            if ($name -and $name.Trim() -ne "") {
+                $isActive = if ($Matches[3]) { $true } else { $false }
+                $plans += [PSCustomObject]@{
+                    GUID = $guid
+                    Name = $name.Trim()
+                    IsActive = $isActive
+                }
             }
         }
     }
