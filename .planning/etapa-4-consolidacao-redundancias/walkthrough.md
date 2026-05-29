@@ -37,3 +37,8 @@ Sintaxe OK: scripts/ajuda.ps1
 A varredura rápida e o escaneamento de espaço foram testados de forma automatizada e manual passando parâmetros:
 * **Duplicatas**: Localizou com sucesso a estrutura do workspace sem encontrar duplicatas nos arquivos da pasta `scripts`.
 * **Espaço Ocupado**: Listou com sucesso o tamanho das pastas e arquivos (top 5) na pasta de scripts.
+
+### 3. Correção de Encoding (UTF-8 com BOM)
+* Diagnosticado que o Windows PowerShell 5.1 decodificava os scripts unificados salvos em UTF-8 (sem BOM) como ANSI, resultando em caracteres especiais corrompidos (como `ç`, `ã`, `õ`, `á`, `ó`) no terminal do usuário.
+* Convertido todos os arquivos `.ps1` relevantes para **UTF-8 com BOM** para garantir a renderização correta de todos os textos, acentuações e caracteres Unicode de caixas/bordas.
+
