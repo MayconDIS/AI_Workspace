@@ -54,7 +54,14 @@ $TxtPressEnter = if ($Language -eq "en") { "  Press ENTER to exit..." } else { "
 
 Clear-Host
 Write-Host "`n  ┌────────────────────────────────────────────────────────┐" -ForegroundColor Cyan
-Write-Host "  │                    $TxtTitle                      │" -ForegroundColor Cyan
+$titleText = $TxtTitle
+$paddingLeft = [Math]::Floor((56 - $titleText.Length) / 2)
+$paddingRight = 56 - $titleText.Length - $paddingLeft
+Write-Host "  │" -NoNewline -ForegroundColor Cyan
+Write-Host (" " * $paddingLeft) -NoNewline
+Write-Host $titleText -NoNewline -ForegroundColor Cyan
+Write-Host (" " * $paddingRight) -NoNewline
+Write-Host "│" -ForegroundColor Cyan
 Write-Host "  └────────────────────────────────────────────────────────┘`n" -ForegroundColor Cyan
 
 if ($null -eq $Mode) {
