@@ -49,7 +49,15 @@ $profileCode = @"
 
 # region AI-WORKSPACE
 function ajuda {
-    powershell -NoLogo -ExecutionPolicy Bypass -File "$ajudaPath"
+    powershell -NoLogo -ExecutionPolicy Bypass -File "$ajudaPath" -Language "pt"
+}
+
+function help {
+    if (`$args.Count -gt 0) {
+        Get-Help `@args
+    } else {
+        powershell -NoLogo -ExecutionPolicy Bypass -File "$ajudaPath" -Language "en"
+    }
 }
 # endregion AI-WORKSPACE
 "@
@@ -88,19 +96,20 @@ foreach ($profilePath in $profilePaths) {
     $currentContent = Get-Content -Path $profilePath -ErrorAction SilentlyContinue | Out-String
     if ($null -eq $currentContent) { $currentContent = "" }
 
-    if ($currentContent -match '# region AI-WORKSPACE' -or $currentContent -match 'function ajuda\s*\{') {
+    if ($currentContent -match '# region AI-WORKSPACE' -or $currentContent -match 'function ajuda\s*\{' -or $currentContent -match 'function help\s*\{') {
         Write-Host "      -> Registro antigo detectado. Atualizando para nova versão..." -ForegroundColor DarkGray
         
-        # Limpa bloco # region AI-WORKSPACE ou qualquer função ajuda simples
+        # Limpa bloco # region AI-WORKSPACE ou qualquer função ajuda/help simples
         $cleanedContent = $currentContent -replace '(?s)# region AI-WORKSPACE.*?# endregion AI-WORKSPACE', ''
         $cleanedContent = $cleanedContent -replace '(?s)function ajuda\s*\{.*?\}', ''
+        $cleanedContent = $cleanedContent -replace '(?s)function help\s*\{.*?\}', ''
         $cleanedContent = $cleanedContent.Trim()
         Set-Content -Path $profilePath -Value $cleanedContent -Encoding UTF8
     }
 
     try {
         Add-Content -Path $profilePath -Value $profileCode -Encoding UTF8
-        Write-Host "      [OK] Comando 'ajuda' instalado com sucesso neste perfil!" -ForegroundColor Green
+        Write-Host "      [OK] Comandos 'ajuda' e 'help' instalados com sucesso neste perfil!" -ForegroundColor Green
     } catch {
         Write-Host "      [!] ERRO ao escrever no perfil: $($_.Exception.Message)" -ForegroundColor Red
     }
