@@ -7,7 +7,6 @@
     de automação, diagnóstico e manutenção do notebook.
 #>
 
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 function Write-MenuLine ($num, $text, $numColor = "Green", $textColor = "White") {
     $width = 56
@@ -84,7 +83,7 @@ function Write-BoxDivider ($title = $null, $titleColor = "Yellow") {
 
 function Write-BoxHeader ($title, $subtitle = $null) {
     $width = 56
-    $topBorder = "  ╭" + ("─" * $width) + "╮"
+    $topBorder = "  ┌" + ("─" * $width) + "┐"
     Write-Host $topBorder -ForegroundColor Cyan
     Write-BoxText $title -color "Cyan" -align "center"
     if ($null -ne $subtitle) {
@@ -94,7 +93,7 @@ function Write-BoxHeader ($title, $subtitle = $null) {
 
 function Write-BoxFooter {
     $width = 56
-    $bottomBorder = "  ╰" + ("─" * $width) + "╯"
+    $bottomBorder = "  └" + ("─" * $width) + "┘"
     Write-Host $bottomBorder -ForegroundColor Cyan
 }
 

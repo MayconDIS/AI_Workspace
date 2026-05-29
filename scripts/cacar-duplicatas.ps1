@@ -11,7 +11,6 @@ param(
     [string]$Mode = $null
 )
 
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Clear-Host
 Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan

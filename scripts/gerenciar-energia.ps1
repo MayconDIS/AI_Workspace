@@ -7,7 +7,6 @@
     atualmente ativo e permite ao usuário mudar de plano de forma rápida e segura.
 #>
 
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 function Get-PowerPlans {
     $output = powercfg /list

@@ -8,7 +8,6 @@
     menos congestionado para melhorar o sinal.
 #>
 
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Clear-Host
 Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
