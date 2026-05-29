@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Busca de arquivos duplicados com opções de escaneamento normal (rápido) ou avançado (profundo).

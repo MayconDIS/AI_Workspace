@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Instalador do comando 'ajuda' no Perfil do PowerShell do Usuário.
