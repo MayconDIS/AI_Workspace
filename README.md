@@ -29,11 +29,13 @@ Para tornar a experiência o mais nativa e portátil possível, o projeto inclui
 * Windows PowerShell 5.1 ou PowerShell Core (pwsh).
 
 ### 2. Ativação dos Comandos Globais
-Para instalar o painel na sua unidade do Windows e habilitar os comandos globais, execute o script de instalação no terminal:
+Você pode instalar o painel de forma automática e habilitar os comandos globais de duas maneiras:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\instalar-ajuda.ps1
-```
+* **Método Rápido (Dois Cliques)**: Vá na pasta `install/` e dê dois cliques no arquivo `instalar.bat`. Ele tentará executar o instalador moderno em Python e, se você não tiver o Python instalado, fará o fallback automático executando o instalador via PowerShell.
+* **Via Terminal**: Execute o seguinte comando no terminal:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\scripts\instalar-ajuda.ps1
+  ```
 
 *Nota: Após a instalação, reinicie a janela do console ou recarregue o perfil do PowerShell executando `. $PROFILE`.*
 

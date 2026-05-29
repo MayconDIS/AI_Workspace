@@ -29,11 +29,13 @@ To make the experience as native and portable as possible, the project includes 
 * Windows PowerShell 5.1 or PowerShell Core (pwsh).
 
 ### 2. Enabling Global Commands
-To install the dashboard on your Windows drive and enable the global commands, run the installation script in the terminal:
+You can automatically install the dashboard and enable global commands in two ways:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\instalar-ajuda.ps1
-```
+* **Quick Method (Double-Click)**: Go to the `install/` folder and double-click the `instalar.bat` file. It will try to run the modern Python installer, and if Python is not installed, it will automatically fall back to the PowerShell installer.
+* **Via Terminal**: Run the following command in your terminal:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\scripts\instalar-ajuda.ps1
+  ```
 
 *Note: After installation, restart your console window or reload the PowerShell profile by running `. $PROFILE`.*
 
