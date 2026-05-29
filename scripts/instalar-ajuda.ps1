@@ -1,10 +1,11 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
     Instalador do comando 'ajuda' no Perfil do PowerShell do Usuário.
 .DESCRIPTION
     Registra uma função persistente 'ajuda' no perfil de carregamento do PowerShell
     para que o painel administrativo possa ser acessado de qualquer diretório.
+    Copia os arquivos do projeto para o diretório central 'AI_Workspace' na unidade do sistema (e.g. C:\AI_Workspace).
 #>
 
 Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
@@ -13,8 +14,35 @@ Write-Host "INSTALADOR DO COMANDO AJUDA" -NoNewline -ForegroundColor White
 Write-Host "             ║" -ForegroundColor Cyan
 Write-Host "  ╚══════════════════════════════════════════════════════════╝" -ForegroundColor Cyan
 
-# Caminho real de ajuda.ps1 detectado em tempo de execução
-$ajudaPath = Join-Path $PSScriptRoot "ajuda.ps1"
+# 1. Definir o diretório de destino na unidade do Windows ($env:SystemDrive)
+$installDir = Join-Path $env:SystemDrive "AI_Workspace"
+$currentProjectDir = Split-Path -Path $PSScriptRoot -Parent
+
+# 2. Copiar os arquivos do projeto se não estiver rodando a partir da pasta final
+if ($currentProjectDir -ne $installDir) {
+    Write-Host "`n  [*] Copiando arquivos do workspace para a unidade do sistema..." -ForegroundColor DarkGray
+    Write-Host "      Origem:  $currentProjectDir" -ForegroundColor DarkGray
+    Write-Host "      Destino: $installDir" -ForegroundColor DarkGray
+    
+    try {
+        if (-not (Test-Path $installDir)) {
+            New-Item -Path $installDir -ItemType Directory -Force | Out-Null
+        }
+        
+        # Copiar todos os itens recursivamente exceto a pasta .git
+        Get-ChildItem -Path $currentProjectDir -Exclude ".git" | ForEach-Object {
+            Copy-Item -Path $_.FullName -Destination $installDir -Recurse -Force
+        }
+        Write-Host "      -> Workspace salvo com sucesso em $installDir" -ForegroundColor Green
+    } catch {
+        Write-Host "  [!] ERRO: Não foi possível copiar os arquivos para a unidade do Windows: $($_.Exception.Message)" -ForegroundColor Red
+        Read-Host "`n  Pressione Enter para sair"
+        exit 1
+    }
+}
+
+# 3. Caminho final do ajuda.ps1 no diretório instalado
+$ajudaPath = Join-Path $installDir "scripts\ajuda.ps1"
 
 # Código a ser inserido no perfil
 $profileCode = @"
