@@ -42,3 +42,8 @@ A varredura rápida e o escaneamento de espaço foram testados de forma automati
 * Diagnosticado que o Windows PowerShell 5.1 decodificava os scripts unificados salvos em UTF-8 (sem BOM) como ANSI, resultando em caracteres especiais corrompidos (como `ç`, `ã`, `õ`, `á`, `ó`) no terminal do usuário.
 * Convertido todos os arquivos `.ps1` relevantes para **UTF-8 com BOM** para garantir a renderização correta de todos os textos, acentuações e caracteres Unicode de caixas/bordas.
 
+### 4. Correção de Visibilidade das Bordas (DarkCyan para Cyan)
+* Diagnosticado que a cor `DarkCyan` (usada originalmente para desenhar as bordas das caixas de texto e divisores) estava sendo renderizada como preto (ou cor idêntica ao fundo do terminal) em alguns esquemas de cores do console do usuário, tornando as caixas invisíveis.
+* Executado script de substituição em lote para alterar a cor de renderização das bordas de `DarkCyan` para `Cyan` (Ciano brilhante) em todos os 10 scripts do projeto. Isso garante alta visibilidade, alto contraste e um visual futurista em qualquer tema de console.
+
+
