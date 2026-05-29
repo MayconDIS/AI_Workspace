@@ -1,0 +1,39 @@
+# Walkthrough - Consolidação de Redundâncias
+
+Nesta etapa, consolidamos scripts redundantes de espaço e duplicatas, reduzindo o número total de arquivos e simplificando o menu de opções no Painel Central (`ajuda.ps1`).
+
+## Mudanças Realizadas
+
+### 1. Criação de Scripts Unificados
+* [cacar-duplicatas.ps1](file:///c:/Users/mayco/Documents/GitHub/AI_Workspace/scripts/cacar-duplicatas.ps1): Consolida busca rápida e profunda de duplicatas com um menu interno no início do script para escolher entre Rápido (Normal) e Profundo (Avançado).
+* [scanner-espaco.ps1](file:///c:/Users/mayco/Documents/GitHub/AI_Workspace/scripts/scanner-espaco.ps1): Consolida análise rápida e profunda de espaço ocupado no disco com menu de seleção interna.
+
+### 2. Remoção de Arquivos Obsoletos
+* Exclusão dos arquivos específicos de varredura profunda e rápida:
+  - `cacar-duplicatas-raiz.ps1`
+  - `cacar-duplicatas-usuario.ps1`
+  - `scanner-espaco-raiz.ps1`
+  - `scanner-espaco-usuario.ps1`
+
+### 3. Atualização do Menu Central
+* [ajuda.ps1](file:///c:/Users/mayco/Documents/GitHub/AI_Workspace/scripts/ajuda.ps1):
+  - Agrupou as 4 opções anteriores de disco em apenas 2: `[5] Caçar Arquivos Duplicados` e `[6] Escanear Espaço Ocupado`.
+  - Reordenou a numeração de todos os outros itens do menu para garantir uma sequência perfeita de `1` a `12`.
+  - Atualizou o bloco `switch` para rotear as novas opções para os arquivos unificados usando o diretório dinâmico `$PSScriptRoot`.
+
+---
+
+## Resultados dos Testes
+
+### 1. Validação de Sintaxe AST
+O script `check_syntax.ps1` foi executado para garantir que não há erros de sintaxe nos novos scripts:
+```
+Sintaxe OK: scripts/cacar-duplicatas.ps1
+Sintaxe OK: scripts/scanner-espaco.ps1
+Sintaxe OK: scripts/ajuda.ps1
+```
+
+### 2. Testes de Execução Local
+A varredura rápida e o escaneamento de espaço foram testados de forma automatizada e manual passando parâmetros:
+* **Duplicatas**: Localizou com sucesso a estrutura do workspace sem encontrar duplicatas nos arquivos da pasta `scripts`.
+* **Espaço Ocupado**: Listou com sucesso o tamanho das pastas e arquivos (top 5) na pasta de scripts.

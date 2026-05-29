@@ -41,12 +41,15 @@ if (-not (Test-Path $profilePath)) {
     }
 }
 
+# Caminho real de ajuda.ps1 detectado em tempo de execução
+$ajudaPath = Join-Path $PSScriptRoot "ajuda.ps1"
+
 # Código a ser inserido no perfil
 $profileCode = @"
 
 # region AI-WORKSPACE
 function ajuda {
-    powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\ajuda.ps1"
+    powershell -NoLogo -ExecutionPolicy Bypass -File "$ajudaPath"
 }
 # endregion AI-WORKSPACE
 "@

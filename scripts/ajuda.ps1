@@ -107,22 +107,21 @@ function Show-Menu {
         Write-BoxText ""
         Write-BoxDivider "📊 DIAGNÓSTICO & MONITORAMENTO" "Yellow"
         Write-MenuLine "1" "Auditoria de Boot (Iniciando Apps)"
-        Write-MenuLine "4" "Diagnóstico de Rede (Ping/Portas)"
-        Write-MenuLine "7" "Escanear Redes Wi-Fi (Canal Ideal)"
-        Write-MenuLine "10" "Monitor de Hardware (CPU/RAM)"
+        Write-MenuLine "2" "Diagnóstico de Rede (Ping/Portas)"
+        Write-MenuLine "3" "Escanear Redes Wi-Fi (Canal Ideal)"
+        Write-MenuLine "4" "Monitor de Hardware (CPU/RAM)"
         Write-BoxText ""
         Write-BoxDivider "🧹 LIMPEZA & ESPAÇO DE DISCO" "Yellow"
-        Write-MenuLine "2" "Caçar Duplicatas na Raiz C:\ (Profundo)"
-        Write-MenuLine "3" "Caçar Duplicatas no Usuário (Rápido)"
-        Write-MenuLine "5" "Escanear Espaço da Raiz C:\ (Profundo)"
-        Write-MenuLine "6" "Escanear Espaço do Usuário (Rápido)"
-        Write-MenuLine "9" "Limpar Arquivos Temporários (Prefetch/Temp)"
-        Write-MenuLine "11" "Organizar pasta de Downloads"
+        Write-MenuLine "5" "Caçar Arquivos Duplicados"
+        Write-MenuLine "6" "Escanear Espaço Ocupado"
+        Write-MenuLine "7" "Limpar Arquivos Temporários (Prefetch/Temp)"
+        Write-MenuLine "8" "Organizar pasta de Downloads"
         Write-BoxText ""
         Write-BoxDivider "⚙️ MANUTENÇÃO & OTIMIZAÇÃO" "Yellow"
-        Write-MenuLine "8" "Gerenciar Layout de Telas (Workspace)"
-        Write-MenuLine "12" "Otimizador de Sistema (Seguro)"
-        Write-MenuLine "13" "Reparo do Sistema (SFC/DISM)"
+        Write-MenuLine "9" "Gerenciar Layout de Telas (Workspace)"
+        Write-MenuLine "10" "Otimizador de Sistema (Seguro)"
+        Write-MenuLine "11" "Reparo do Sistema (SFC/DISM)"
+        Write-MenuLine "12" "Gerenciar Planos de Energia"
         Write-BoxText ""
         Write-BoxDivider
         Write-MenuLine "0" "Sair do Painel" "Red" "DarkGray"
@@ -135,19 +134,18 @@ function Show-Menu {
         Write-Host "`n"
 
         switch ($opcao) {
-            '1' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\auditoria-boot.ps1" }
-            '2' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\cacar-duplicatas-raiz.ps1" }
-            '3' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\cacar-duplicatas-usuario.ps1" }
-            '4' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\diagnostico-rede.ps1" }
-            '5' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\scanner-espaco-raiz.ps1" }
-            '6' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\scanner-espaco-usuario.ps1" }
-            '7' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\scanner-wifi.ps1" }
-            '8' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\setup-workspace.ps1" }
-            '9' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\limpar-temporarios.ps1" }
-            '10' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\monitor-hardware.ps1" }
-            '11' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\organizar-downloads.ps1" -Path "$env:USERPROFILE\Downloads" }
-            '12' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\otimizador-windows.ps1" }
-            '13' { powershell -NoLogo -ExecutionPolicy Bypass -File "C:\AI_Workspace\scripts\reparar-sistema.ps1" }
+            '1' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\auditoria-boot.ps1" }
+            '2' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\diagnostico-rede.ps1" }
+            '3' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\scanner-wifi.ps1" }
+            '4' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\monitor-hardware.ps1" }
+            '5' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\cacar-duplicatas.ps1" }
+            '6' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\scanner-espaco.ps1" }
+            '7' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\limpar-temporarios.ps1" }
+            '8' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\organizar-downloads.ps1" -Path "$env:USERPROFILE\Downloads" }
+            '9' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\setup-workspace.ps1" }
+            '10' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\otimizador-windows.ps1" }
+            '11' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\reparar-sistema.ps1" }
+            '12' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\gerenciar-energia.ps1" }
             '0' { break }
             default { 
                 Write-Host "    [!] Comando não reconhecido." -ForegroundColor Red
