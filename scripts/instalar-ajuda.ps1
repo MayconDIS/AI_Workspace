@@ -115,8 +115,18 @@ foreach ($profilePath in $profilePaths) {
     }
 }
 
+# 4. Configurar fundo do terminal com a imagem quadriculada do workspace
+Write-Host "`n  [*] Configurando imagem de fundo do Windows Terminal..." -ForegroundColor DarkGray
+try {
+    python "$installDir\scripts\definir-fundo.py" "$installDir\assets\background.png" | Out-Null
+    Write-Host "      [OK] Imagem de fundo configurada!" -ForegroundColor Green
+} catch {
+    Write-Host "      [!] Não foi possível configurar o fundo do terminal automaticamente: $($_.Exception.Message)" -ForegroundColor DarkGray
+}
+
 Write-Host "`n  Importante: Feche e abra o PowerShell novamente, ou execute o comando abaixo" -ForegroundColor Yellow
 Write-Host "  para carregar o comando imediatamente na sessão atual:" -ForegroundColor Yellow
 Write-Host "  . `$PROFILE" -ForegroundColor Cyan
 
 Read-Host "`n  Pressione Enter para concluir"
+
