@@ -42,8 +42,11 @@ A varredura rápida e o escaneamento de espaço foram testados de forma automati
 * Diagnosticado que o Windows PowerShell 5.1 decodificava os scripts unificados salvos em UTF-8 (sem BOM) como ANSI, resultando em caracteres especiais corrompidos (como `ç`, `ã`, `õ`, `á`, `ó`) no terminal do usuário.
 * Convertido todos os arquivos `.ps1` relevantes para **UTF-8 com BOM** para garantir a renderização correta de todos os textos, acentuações e caracteres Unicode de caixas/bordas.
 
-### 4. Correção de Visibilidade das Bordas (DarkCyan para Cyan)
-* Diagnosticado que a cor `DarkCyan` (usada originalmente para desenhar as bordas das caixas de texto e divisores) estava sendo renderizada como preto (ou cor idêntica ao fundo do terminal) em alguns esquemas de cores do console do usuário, tornando as caixas invisíveis.
-* Executado script de substituição em lote para alterar a cor de renderização das bordas de `DarkCyan` para `Cyan` (Ciano brilhante) em todos os 10 scripts do projeto. Isso garante alta visibilidade, alto contraste e um visual futurista em qualquer tema de console.
+### 4. Correção de Visibilidade das Bordas (DarkCyan para Cyan e Cantos Retos)
+* Diagnosticado que a cor `DarkCyan` era renderizada como preto em alguns consoles, e que os cantos arredondados (`╭`, `╮`, `╰`, `╯`) não existiam na página de códigos `CP850` (usada em fontes bitmap/raster tradicionais de console), sendo ocultados.
+* Removida a diretiva de sobrescrever `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` nos scripts. Isso permite que o PowerShell faça a tradução automática das strings para o encoding nativo do console (`CP850` ou `Windows-1252`), evitando que bytes crus sejam interpretados incorretamente e exibam caracteres corrompidos.
+* Alterados os cantos para caracteres de caixa simples retos padrão (`┌`, `┐`, `└`, `┘`), que possuem mapeamento garantido na página `CP850`.
+* Alteradas as cores das bordas de `DarkCyan` para `Cyan` (Ciano) em todos os scripts do projeto, garantindo visibilidade e mantendo o design estético.
+
 
 
