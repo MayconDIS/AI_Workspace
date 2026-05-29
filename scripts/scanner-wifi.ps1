@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Escaneia redes Wi-Fi e sugere o melhor canal.
@@ -11,9 +11,9 @@
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Clear-Host
-Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor DarkCyan
+Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
 Write-Host "  ║                   ESCANEAR REDES WI-FI                   ║" -ForegroundColor Cyan
-Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor DarkCyan
+Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor Cyan
 
 try {
     Write-Host "  Iniciando varredura das redes sem fio locais..." -ForegroundColor Cyan
@@ -77,10 +77,10 @@ try {
 
     # 1. Canais 2.4 GHz
     Write-Host "  Redes Detectadas (Frequência 2.4 GHz):" -ForegroundColor White
-    Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+    Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
     $header = "   {0,-6} {1,-6} {2,-10} {3}" -f "Canal", "Redes", "Sinal", "Nomes das Redes"
     Write-Host $header -ForegroundColor White
-    Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+    Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
 
     $best24Ch = ""
     $best24Count = 999
@@ -142,9 +142,9 @@ try {
 
     if ($has5GHz) {
         Write-Host "  Redes Detectadas (Frequência 5 GHz):" -ForegroundColor White
-        Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+        Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
         Write-Host $header -ForegroundColor White
-        Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+        Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
 
         foreach ($ch in $channels5) {
             $chNetworks = $networks | Where-Object { $_.Channel -eq $ch }
@@ -176,9 +176,9 @@ try {
     }
 
     # Diagnóstico e Recomendação
-    Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+    Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
     Write-Host "  Diagnóstico e Análise do Sinal:" -ForegroundColor White
-    Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+    Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
     
     if ($currentSSID) {
         Write-Host "    Sua Rede Wi-Fi: " -NoNewline -ForegroundColor White
@@ -224,7 +224,7 @@ try {
             Write-Host " (Apenas $best5Count redes concorrentes)" -ForegroundColor Green
         }
     }
-    Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+    Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
     Write-Host ""
     Write-Host "  Dica: Acesse o painel do seu roteador (ex: 192.168.1.1 ou 192.168.0.1)" -ForegroundColor DarkGray
     Write-Host "        e altere a seleção de canal manual nas configurações Wi-Fi." -ForegroundColor DarkGray

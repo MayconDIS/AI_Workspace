@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Organiza arquivos por tipo de extensão em subdiretórios.
@@ -14,9 +14,9 @@ param(
 )
 
 Clear-Host
-Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor DarkCyan
+Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
 Write-Host "  ║                   ORGANIZAR DOWNLOADS                    ║" -ForegroundColor Cyan
-Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor DarkCyan
+Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor Cyan
 
 try {
     # Resolver caminho
@@ -140,13 +140,13 @@ try {
         Write-Host "  [-] Nenhum arquivo encontrado para organizar." -ForegroundColor Yellow
     }
     else {
-        Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+        Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
         Write-Host "  Resumo da Organização:" -ForegroundColor White
         Write-Host "    Arquivos organizados: $Moved" -ForegroundColor White
         if ($Failed -gt 0) {
             Write-Host "    Falhas (em uso/bloqueados): $Failed" -ForegroundColor Red
         }
-        Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+        Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
         Write-Host ""
 
         if ($Moved -gt 0) {

@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Diagnóstico de rede, latência e portas locais.
@@ -8,9 +8,9 @@
 #>
 
 Clear-Host
-Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor DarkCyan
+Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
 Write-Host "  ║                   DIAGNÓSTICO DE REDE                    ║" -ForegroundColor Cyan
-Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor DarkCyan
+Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor Cyan
 
 try {
     # 1. Testar conexões e adaptadores

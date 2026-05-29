@@ -18,11 +18,11 @@ function Write-MenuLine ($num, $text, $numColor = "Green", $textColor = "White")
     $padding = $width - $numStr.Length - $text.Length
     if ($padding -lt 0) { $padding = 0 }
     
-    Write-Host $leftBorder -NoNewline -ForegroundColor DarkCyan
+    Write-Host $leftBorder -NoNewline -ForegroundColor Cyan
     Write-Host $numStr -NoNewline -ForegroundColor $numColor
     Write-Host $text -NoNewline -ForegroundColor $textColor
     Write-Host (" " * $padding) -NoNewline
-    Write-Host $rightBorder -ForegroundColor DarkCyan
+    Write-Host $rightBorder -ForegroundColor Cyan
 }
 
 function Write-BoxText ($text, $color = "Yellow", $align = "left") {
@@ -31,9 +31,9 @@ function Write-BoxText ($text, $color = "Yellow", $align = "left") {
     $rightBorder = "│"
     
     if ($text -eq "") {
-        Write-Host $leftBorder -NoNewline -ForegroundColor DarkCyan
+        Write-Host $leftBorder -NoNewline -ForegroundColor Cyan
         Write-Host (" " * $width) -NoNewline
-        Write-Host $rightBorder -ForegroundColor DarkCyan
+        Write-Host $rightBorder -ForegroundColor Cyan
         return
     }
     
@@ -43,21 +43,21 @@ function Write-BoxText ($text, $color = "Yellow", $align = "left") {
         if ($paddingLeft -lt 0) { $paddingLeft = 0 }
         if ($paddingRight -lt 0) { $paddingRight = 0 }
         
-        Write-Host $leftBorder -NoNewline -ForegroundColor DarkCyan
+        Write-Host $leftBorder -NoNewline -ForegroundColor Cyan
         Write-Host (" " * $paddingLeft) -NoNewline
         Write-Host $text -NoNewline -ForegroundColor $color
         Write-Host (" " * $paddingRight) -NoNewline
-        Write-Host $rightBorder -ForegroundColor DarkCyan
+        Write-Host $rightBorder -ForegroundColor Cyan
     } else {
         $indent = "    "
         $padding = $width - $indent.Length - $text.Length
         if ($padding -lt 0) { $padding = 0 }
         
-        Write-Host $leftBorder -NoNewline -ForegroundColor DarkCyan
+        Write-Host $leftBorder -NoNewline -ForegroundColor Cyan
         Write-Host $indent -NoNewline
         Write-Host $text -NoNewline -ForegroundColor $color
         Write-Host (" " * $padding) -NoNewline
-        Write-Host $rightBorder -ForegroundColor DarkCyan
+        Write-Host $rightBorder -ForegroundColor Cyan
     }
 }
 
@@ -67,25 +67,25 @@ function Write-BoxDivider ($title = $null, $titleColor = "Yellow") {
     $rightBorder = "┤"
     
     if ($null -eq $title) {
-        Write-Host ($leftBorder + ("─" * $width) + $rightBorder) -ForegroundColor DarkCyan
+        Write-Host ($leftBorder + ("─" * $width) + $rightBorder) -ForegroundColor Cyan
     } else {
         $titleStr = "$title "
         $leftDashes = "──"
         $rightDashesCount = 52 - $title.Length
         if ($rightDashesCount -lt 0) { $rightDashesCount = 0 }
         
-        Write-Host $leftBorder -NoNewline -ForegroundColor DarkCyan
-        Write-Host $leftDashes -NoNewline -ForegroundColor DarkCyan
+        Write-Host $leftBorder -NoNewline -ForegroundColor Cyan
+        Write-Host $leftDashes -NoNewline -ForegroundColor Cyan
         Write-Host " $titleStr" -NoNewline -ForegroundColor $titleColor
-        Write-Host ("─" * $rightDashesCount) -NoNewline -ForegroundColor DarkCyan
-        Write-Host $rightBorder -ForegroundColor DarkCyan
+        Write-Host ("─" * $rightDashesCount) -NoNewline -ForegroundColor Cyan
+        Write-Host $rightBorder -ForegroundColor Cyan
     }
 }
 
 function Write-BoxHeader ($title, $subtitle = $null) {
     $width = 56
     $topBorder = "  ╭" + ("─" * $width) + "╮"
-    Write-Host $topBorder -ForegroundColor DarkCyan
+    Write-Host $topBorder -ForegroundColor Cyan
     Write-BoxText $title -color "Cyan" -align "center"
     if ($null -ne $subtitle) {
         Write-BoxText $subtitle -color "DarkGray" -align "center"
@@ -95,7 +95,7 @@ function Write-BoxHeader ($title, $subtitle = $null) {
 function Write-BoxFooter {
     $width = 56
     $bottomBorder = "  ╰" + ("─" * $width) + "╯"
-    Write-Host $bottomBorder -ForegroundColor DarkCyan
+    Write-Host $bottomBorder -ForegroundColor Cyan
 }
 
 function Show-Menu {

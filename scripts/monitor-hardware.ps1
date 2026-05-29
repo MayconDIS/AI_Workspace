@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Monitor de Hardware em tempo real.
@@ -27,9 +27,9 @@ function Format-HumanSize {
 try {
     while ($true) {
         Clear-Host
-        Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor DarkCyan
+        Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
         Write-Host "  ║                   MONITOR DE HARDWARE                    ║" -ForegroundColor Cyan
-        Write-Host "  ╚══════════════════════════════════════════════════════════╝" -ForegroundColor DarkCyan
+        Write-Host "  ╚══════════════════════════════════════════════════════════╝" -ForegroundColor Cyan
         Write-Host "  Pressione CTRL+C para voltar ao menu principal.`n" -ForegroundColor DarkGray
 
         # Obter dados de CPU via WMI/CIM (independente de idioma)
@@ -76,7 +76,7 @@ try {
 
         # Obter top 5 processos por consumo de tempo de CPU
         Write-Host "  Top 5 Processos ativos (tempo de CPU acumulado):" -ForegroundColor White
-        Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+        Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
         
         $topProcess = Get-Process -ErrorAction SilentlyContinue | 
             Where-Object { $_.CPU -ne $null } | 
@@ -105,7 +105,7 @@ try {
             Write-Host "  Não foi possível ler dados de processos." -ForegroundColor Yellow
         }
         
-        Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+        Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
         
         Start-Sleep -Seconds 2
     }

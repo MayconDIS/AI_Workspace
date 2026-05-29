@@ -14,9 +14,9 @@ param(
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Clear-Host
-Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor DarkCyan
+Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
 Write-Host "  ║                    CAÇAR DUPLICATAS                      ║" -ForegroundColor Cyan
-Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor DarkCyan
+Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor Cyan
 
 if ($null -eq $Mode) {
     Write-Host "  Escolha a modalidade de busca:" -ForegroundColor White
@@ -172,13 +172,13 @@ try {
                     Write-Host ""
                 }
 
-                Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+                Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
                 Write-Host "  Resumo do Escaneamento:" -ForegroundColor White
                 Write-Host "    Grupos de duplicatas:  $groupNum" -ForegroundColor White
                 Write-Host "    Arquivos duplicados:   $totalDupFiles" -ForegroundColor White
                 Write-Host "    Espaço recuperável:    " -NoNewline -ForegroundColor White
                 Write-Host "$(Format-HumanSize $totalRecoverable)" -ForegroundColor Red
-                Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+                Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
                 Write-Host ""
             }
         }

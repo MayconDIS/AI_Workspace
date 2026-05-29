@@ -14,9 +14,9 @@ param(
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Clear-Host
-Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor DarkCyan
+Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
 Write-Host "  ║                   ESCANEAR ESPAÇO                        ║" -ForegroundColor Cyan
-Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor DarkCyan
+Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor Cyan
 
 if ($null -eq $Mode) {
     Write-Host "  Escolha a modalidade de escaneamento:" -ForegroundColor White

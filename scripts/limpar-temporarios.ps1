@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Limpa diretórios temporários do Windows de forma segura.
@@ -8,9 +8,9 @@
 #>
 
 Clear-Host
-Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor DarkCyan
+Write-Host "`n  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
 Write-Host "  ║                  LIMPEZA DE TEMPORÁRIOS                  ║" -ForegroundColor Cyan
-Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor DarkCyan
+Write-Host "  ╚══════════════════════════════════════════════════════════╝`n" -ForegroundColor Cyan
 
 # Verifica se o terminal possui permissão de Administrador
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
@@ -79,10 +79,10 @@ try {
         Write-Host ""
     }
 
-    Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+    Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
     Write-Host "  Espaço Total Recuperado: " -NoNewline -ForegroundColor White
     Write-Host "$(Format-HumanSize $espacoTotalRecuperado)" -ForegroundColor Red
-    Write-Host "  --------------------------------------------------" -ForegroundColor DarkCyan
+    Write-Host "  --------------------------------------------------" -ForegroundColor Cyan
     Write-Host ""
     Write-Host "  [OK] Limpeza de arquivos temporários finalizada." -ForegroundColor Green
 }

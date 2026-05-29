@@ -31,12 +31,12 @@ function Show-EnergyMenu {
     while ($true) {
         Clear-Host
         Write-Host "`n"
-        Write-Host "  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor DarkCyan
-        Write-Host "  ║              " -NoNewline -ForegroundColor DarkCyan
+        Write-Host "  ╔══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
+        Write-Host "  ║              " -NoNewline -ForegroundColor Cyan
         Write-Host "GERENCIADOR DE PLANOS DE ENERGIA" -NoNewline -ForegroundColor Cyan
-        Write-Host "            ║" -ForegroundColor DarkCyan
-        Write-Host "  ╠══════════════════════════════════════════════════════════╣" -ForegroundColor DarkCyan
-        Write-Host "  ║                                                          ║" -ForegroundColor DarkCyan
+        Write-Host "            ║" -ForegroundColor Cyan
+        Write-Host "  ╠══════════════════════════════════════════════════════════╣" -ForegroundColor Cyan
+        Write-Host "  ║                                                          ║" -ForegroundColor Cyan
 
         $plans = Get-PowerPlans
         $idx = 1
@@ -57,22 +57,22 @@ function Show-EnergyMenu {
             $padding = 52 - $optionStr.Length - $nameStr.Length
             if ($padding -lt 0) { $padding = 0 }
             
-            Write-Host $leftBorder -NoNewline -ForegroundColor DarkCyan
+            Write-Host $leftBorder -NoNewline -ForegroundColor Cyan
             Write-Host $optionStr -NoNewline -ForegroundColor Green
             Write-Host $nameStr -NoNewline -ForegroundColor $textColor
             Write-Host (" " * $padding) -NoNewline
-            Write-Host $rightBorder -ForegroundColor DarkCyan
+            Write-Host $rightBorder -ForegroundColor Cyan
             
             $idx++
         }
 
-        Write-Host "  ║                                                          ║" -ForegroundColor DarkCyan
-        Write-Host "  ╠══════════════════════════════════════════════════════════╣" -ForegroundColor DarkCyan
-        Write-Host "  ║    " -NoNewline -ForegroundColor DarkCyan
+        Write-Host "  ║                                                          ║" -ForegroundColor Cyan
+        Write-Host "  ╠══════════════════════════════════════════════════════════╣" -ForegroundColor Cyan
+        Write-Host "  ║    " -NoNewline -ForegroundColor Cyan
         Write-Host "[0]" -NoNewline -ForegroundColor Red
         Write-Host " Voltar ao Menu Principal                          " -NoNewline -ForegroundColor DarkGray
-        Write-Host "║" -ForegroundColor DarkCyan
-        Write-Host "  ╚══════════════════════════════════════════════════════════╝" -ForegroundColor DarkCyan
+        Write-Host "║" -ForegroundColor Cyan
+        Write-Host "  ╚══════════════════════════════════════════════════════════╝" -ForegroundColor Cyan
         Write-Host "`n"
 
         Write-Host "  » " -NoNewline -ForegroundColor Cyan
