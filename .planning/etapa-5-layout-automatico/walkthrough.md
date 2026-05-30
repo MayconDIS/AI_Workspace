@@ -13,10 +13,11 @@ Criamos o plano de implementação e o salvamos no diretório oficial de planeja
 
 ## 2. Personalização do Fundo do Windows Terminal
 
-Configuramos o fundo quadriculada dark no Windows Terminal do usuário, tornando a interface de linha de comando esteticamente idêntica à imagem fornecida.
+Configuramos o fundo quadriculado limpo (sem qualquer ícone ou texto) no Windows Terminal do usuário, redimensionado para a resolução exata de **1920 x 1200** para perfeita fidelidade e visualização limpa.
 
 ### Detalhes da Implementação
-* **Asset de Imagem**: Copiamos a imagem de fundo quadriculada para o repositório em [assets/background.png](file:///c:/Users/mayco/Documents/GitHub/AI_Workspace/assets/background.png).
+* **Asset de Imagem**: Copiamos a imagem de fundo limpa quadriculada para o repositório em [assets/background.png](file:///c:/Users/mayco/Documents/GitHub/AI_Workspace/assets/background.png).
+
 * **Script de Configuração**: Criamos o utilitário [scripts/definir-fundo.py](file:///c:/Users/mayco/Documents/GitHub/AI_Workspace/scripts/definir-fundo.py), que:
   - Localiza os arquivos `settings.json` do Windows Terminal (Estável, Preview e clássico unpackaged).
   - Remove comentários do JSON para parsing seguro e depois injeta as propriedades de fundo em `profiles.defaults`.
