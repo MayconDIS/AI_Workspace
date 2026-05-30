@@ -61,10 +61,9 @@ def main():
                 
             defaults = data['profiles']['defaults']
             defaults['backgroundImage'] = image_path
-            defaults['backgroundImageOpacity'] = 1.0
-            defaults['backgroundImageStretchMode'] = 'none'
-
-            defaults['backgroundImageTile'] = True
+            defaults['backgroundImageOpacity'] = 0.15
+            defaults['backgroundImageStretchMode'] = 'uniformToFill'
+            defaults['backgroundImageTile'] = False
             
             # Write back updated settings.json
             with open(path, 'w', encoding='utf-8') as f:
