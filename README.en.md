@@ -6,7 +6,7 @@ A central, modern PowerShell dashboard designed to make diagnostics, telemetry, 
 
 ## 🚀 How It Works
 
-The project is built around a main interactive dashboard (`ajuda.ps1`) that centralizes the execution of 12 independent utility tools in both Portuguese and English.
+The project is built around a main interactive dashboard (`ajuda.ps1`) that centralizes the execution of 13 independent utility tools in both Portuguese and English.
 
 To make the experience as native and portable as possible, the project includes an installer (`instalar-ajuda.ps1`) that:
 1. Copies the tools workspace to the central directory `C:\AI_Workspace` (on the active Windows drive).
@@ -17,7 +17,7 @@ To make the experience as native and portable as possible, the project includes 
 * **`scripts/`**: Contains all PowerShell utility scripts.
   * **`ajuda.ps1`**: The main localized interactive menu (PT/EN).
   * **`instalar-ajuda.ps1`**: Global commands and workspace installer.
-  * *12 other specialized scripts* (diagnostics, cleanup, energy, etc.).
+  * *13 other specialized scripts* (diagnostics, cleanup, energy, etc.).
 * **`.planning/`**: Detailed planning history, checklists, and validation logs organized by development stage.
 
 ---
@@ -47,7 +47,7 @@ You can automatically install the dashboard and enable global commands in two wa
 
 ## 📊 Included Tools (Central Menu)
 
-The tools are divided into three main categories organized sequentially (1 to 12):
+The tools are divided into three main categories organized sequentially (1 to 13):
 
 ### 1. Diagnostics & Monitoring
 * **[1] Boot Audit (Startup Apps)**: Analyzes programs that launch with Windows to diagnose boot slowdowns.
@@ -66,6 +66,7 @@ The tools are divided into three main categories organized sequentially (1 to 12
 * **[10] System Optimizer (Safe)**: Safely disables intrusive telemetries, removes bloatware, and creates system restore points.
 * **[11] System Repair (SFC/DISM)**: Performs health checks and restores the Windows Component Store using SFC and DISM tools.
 * **[12] Manage Power Plans**: Lists and changes active power plans with dynamic visual highlight.
+* **[13] Eject External Storage (SSD/USB)**: Safely ejects external SSDs and flash drives (even when in use), closing file handles using native CIM/WMI API and handling AutoPlay.
 
 ---
 

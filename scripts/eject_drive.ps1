@@ -133,21 +133,22 @@ try {
         Write-Host "Forçando desmontagem da unidade ${driveLetter}:..." -ForegroundColor Yellow
         try {
             $dismounted = $false
-            if (Get-Command Dismount-Volume -ErrorAction SilentlyContinue) {
-                Dismount-Volume -DriveLetter $driveLetter -Confirm:$false
-                $dismounted = $true
-            } else {
-                Write-Host "Cmdlet nativo não encontrado no PowerShell 7. Executando via compatibility engine..." -ForegroundColor Gray
-                powershell.exe -NoProfile -Command "Dismount-Volume -DriveLetter $driveLetter -Confirm:`$false"
-                if ($LASTEXITCODE -eq 0) {
+            
+            # Tenta desmontar de forma limpa usando a API nativa CIM/WMI do Windows
+            # Isso fecha conexões de forma forçada, limpa caches e desmonta sem precisar desligar o disco (evitando AutoPlay)
+            $volObj = Get-CimInstance -ClassName Win32_Volume -Filter "DriveLetter = '$($driveLetter):'" -ErrorAction SilentlyContinue
+            if ($volObj) {
+                Write-Host "Executando desmontagem forçada via API CIM do Windows..." -ForegroundColor Gray
+                $res = Invoke-CimMethod -InputObject $volObj -MethodName Dismount -Arguments @{ Force = $true; Permanent = $false } -ErrorAction SilentlyContinue
+                if ($res -and $res.ReturnValue -eq 0) {
                     $dismounted = $true
                 }
             }
             
-            # Se falhou ou o volume ainda estiver lá, tenta desmontar forçando o disco offline e depois online via diskpart
+            # Se por acaso o método WMI falhar, usa o diskpart offline/online como fallback de segurança
             $stillExists = Get-Volume -DriveLetter $driveLetter -ErrorAction SilentlyContinue
             if (-not $dismounted -or $stillExists) {
-                Write-Host "Tentando desmontagem alternativa..." -ForegroundColor Yellow
+                Write-Host "API WMI indisponível. Tentando desmontagem alternativa..." -ForegroundColor Yellow
                 # Coloca o disco offline para fechar todas as conexões
                 "select disk $diskNumber`noffline disk" | diskpart | Out-Null
                 Start-Sleep -Seconds 1

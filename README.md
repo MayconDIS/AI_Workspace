@@ -6,7 +6,7 @@ Um painel central e moderno em PowerShell projetado para facilitar o diagnóstic
 
 ## 🚀 Como Funciona?
 
-O projeto é construído em torno de um painel interativo principal (`ajuda.ps1`) que centraliza a execução de 12 ferramentas utilitárias independentes em português e inglês.
+O projeto é construído em torno de um painel interativo principal (`ajuda.ps1`) que centraliza a execução de 13 ferramentas utilitárias independentes em português e inglês.
 
 Para tornar a experiência o mais nativa e portátil possível, o projeto inclui um instalador (`instalar-ajuda.ps1`) que:
 1. Copia o workspace de ferramentas para o diretório central `C:\AI_Workspace` (na unidade ativa do Windows).
@@ -17,7 +17,7 @@ Para tornar a experiência o mais nativa e portátil possível, o projeto inclui
 * **`scripts/`**: Contém todos os scripts utilitários em PowerShell.
   * **`ajuda.ps1`**: O menu principal interativo localizado (PT/EN).
   * **`instalar-ajuda.ps1`**: Instalador do workspace e dos comandos globais.
-  * *Outros 12 scripts especializados* (diagnóstico, limpeza, energia, etc.).
+  * *Outros 13 scripts especializados* (diagnóstico, limpeza, energia, etc.).
 * **`.planning/`**: Histórico detalhado de planejamento, listas de tarefas e logs de validação organizados por etapa de desenvolvimento.
 
 ---
@@ -47,7 +47,7 @@ Você pode instalar o painel de forma automática e habilitar os comandos globai
 
 ## 📊 Ferramentas Inclusas (Menu Central)
 
-As ferramentas estão divididas em três categorias principais de forma organizada e sequencial (1 a 12):
+As ferramentas estão divididas em três categorias principais de forma organizada e sequencial (1 a 13):
 
 ### 1. Diagnóstico & Monitoramento
 * **[1] Auditoria de Boot (Iniciando Apps)**: Analisa os programas que iniciam junto com o Windows para diagnosticar lentidões.
@@ -66,6 +66,7 @@ As ferramentas estão divididas em três categorias principais de forma organiza
 * **[10] Otimizador de Sistema (Seguro)**: Desativa telemetrias intrusivas de forma segura, remove bloatwares e cria pontos de restauração.
 * **[11] Reparo do Sistema (SFC/DISM)**: Executa checagem de saúde e restauração da Component Store do Windows via ferramentas SFC e DISM.
 * **[12] Gerenciar Planos de Energia**: Lista e altera os planos de energia ativos do computador com destaque visual dinâmico.
+* **[13] Ejetar Armazenamento Externo (SSD/USB)**: Ejeta de forma segura SSDs e pendrives (mesmo em uso), fechando handles de arquivos via API nativa CIM/WMI e controlando o AutoPlay.
 
 ---
 
