@@ -8,3 +8,4 @@
 - [x] Testar e validar o comportamento de ejeção com e sem concorrência de handles abertos
 - [x] Excluir explicitamente discos e partições de sistema/boot (como a unidade C:) para segurança do usuário
 - [x] Implementar tripla blindagem de AutoPlay no fallback (parada do serviço ShellHWDetection, registro DisableAutoplay e loop COM persistente a cada 20ms)
+- [x] Corrigir erro de ordem de instrução executável antes do param em ajuda.ps1, viabilizando o parâmetro de idioma e a diferenciação entre ajuda (PT) e help (EN)

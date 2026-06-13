@@ -11,13 +11,15 @@ Nesta etapa, corrigimos problemas de detecção de hardware (UASP), compatibilid
   * [eject_drive.ps1](file:///c:/Users/mayco/Documents/GitHub/AI_Workspace/AI_Workspace/scripts/eject_drive.ps1) (cópia aninhada no repositório)
   * [eject_drive.ps1](file:///C:/AI_Workspace/scripts/eject_drive.ps1) (caminho instalado do sistema)
 
-### 2. Codificação do Console
+### 2. Codificação do Console e Correção de Parâmetros
 
 * **Arquivos modificados**:
   * [ajuda.ps1](file:///c:/Users/mayco/Documents/GitHub/AI_Workspace/scripts/ajuda.ps1)
   * [ajuda.ps1](file:///c:/Users/mayco/Documents/GitHub/AI_Workspace/AI_Workspace/scripts/ajuda.ps1)
   * [ajuda.ps1](file:///C:/AI_Workspace/scripts/ajuda.ps1)
-* **Ajuste**: Adicionada a instrução `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` no início dos scripts ajuda e ejetor para garantir que caracteres especiais e acentuações não fiquem corrompidos no console do Windows.
+* **Ajuste**: 
+  * Adicionada a instrução `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` para garantir que caracteres especiais e acentuações não fiquem corrompidos no console do Windows.
+  * **Correção de Ordem de Instruções**: O comando executável `[Console]::OutputEncoding` estava posicionado **antes** do bloco `param(...)` de parâmetros do script `ajuda.ps1`. No PowerShell, qualquer declaração executável ativa antes do bloco `param(...)` invalida a leitura de parâmetros passados externamente. Corrigimos isso movendo a configuração de codificação para baixo do bloco `param(...)`. Agora, o script recebe o parâmetro de idioma perfeitamente, permitindo que a função `help` abra o menu em inglês e a função `ajuda` abra em português de forma 100% nativa.
 
 ---
 

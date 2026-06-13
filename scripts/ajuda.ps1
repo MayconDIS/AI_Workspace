@@ -1,5 +1,4 @@
 #Requires -Version 5.1
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 <#
 .SYNOPSIS
     Painel Central - AI WORKSPACE.
@@ -11,6 +10,8 @@
 param(
     [string]$Language = "pt"
 )
+
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 # Textos localizados
 $TextTitle = "AI - WORKSPACE"

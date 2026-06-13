@@ -83,14 +83,14 @@ def install():
     profile_code = f"""
 # region AI-WORKSPACE
 function ajuda {{
-    powershell -NoLogo -ExecutionPolicy Bypass -File "{ajuda_path}" -Language "pt"
+    & "{ajuda_path}" -Language "pt"
 }}
 
 function help {{
     if ($args.Count -gt 0) {{
         Get-Help @args
     }} else {{
-        powershell -NoLogo -ExecutionPolicy Bypass -File "{ajuda_path}" -Language "en"
+        & "{ajuda_path}" -Language "en"
     }}
 }}
 # endregion AI-WORKSPACE
