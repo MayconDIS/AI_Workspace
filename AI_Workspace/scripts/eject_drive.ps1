@@ -22,15 +22,28 @@ $usbDrives = @(Get-Volume | Where-Object {
     
     $partition = Get-Partition -DriveLetter $_.DriveLetter -ErrorAction SilentlyContinue
     if (-not $partition) { return $false }
+    if ($partition.IsSystem -or $partition.IsBoot) { return $false }
     
     $disk = Get-Disk -Number $partition.DiskNumber -ErrorAction SilentlyContinue
     if (-not $disk) { return $false }
+    if ($disk.IsSystem -or $disk.IsBoot) { return $false }
     
-    $isUsb = ($disk.BusType -eq 'USB')
+    # Detecção robusta de dispositivos USB externos, incluindo SSDs com protocolo UASP (SCSI)
+    $isUsb = ($disk.BusType -eq 'USB' -or $disk.BusType -eq 'UASP')
     if (-not $isUsb) {
         $wmiDisk = Get-CimInstance -ClassName Win32_DiskDrive -Filter "Index=$($disk.Number)" -ErrorAction SilentlyContinue
-        if ($wmiDisk -and $wmiDisk.InterfaceType -eq 'USB') {
-            $isUsb = $true
+        if ($wmiDisk) {
+            if ($wmiDisk.InterfaceType -eq 'USB' -or 
+                $wmiDisk.PNPDeviceID -like "*USBSTOR*" -or 
+                $wmiDisk.PNPDeviceID -like "*UASPstor*" -or 
+                $wmiDisk.Capabilities -contains 4) {
+                $isUsb = $true
+            } else {
+                $pnp = Get-PnpDevice -InstanceId $wmiDisk.PNPDeviceID -ErrorAction SilentlyContinue
+                if ($pnp -and ($pnp.Service -eq 'UASPstor' -or $pnp.Service -eq 'USBSTOR')) {
+                    $isUsb = $true
+                }
+            }
         }
     }
     
@@ -134,21 +147,34 @@ try {
         try {
             $dismounted = $false
             
-            # Tenta desmontar de forma limpa usando a API nativa CIM/WMI do Windows
-            # Isso fecha conexões de forma forçada, limpa caches e desmonta sem precisar desligar o disco (evitando AutoPlay)
+            # 1. Tenta desmontar via API Win32_Volume
             $volObj = Get-CimInstance -ClassName Win32_Volume -Filter "DriveLetter = '$($driveLetter):'" -ErrorAction SilentlyContinue
             if ($volObj) {
-                Write-Host "Executando desmontagem forçada via API CIM do Windows..." -ForegroundColor Gray
+                Write-Host "Executando desmontagem forçada via API CIM (Win32_Volume)..." -ForegroundColor Gray
                 $res = Invoke-CimMethod -InputObject $volObj -MethodName Dismount -Arguments @{ Force = $true; Permanent = $false } -ErrorAction SilentlyContinue
                 if ($res -and $res.ReturnValue -eq 0) {
                     $dismounted = $true
                 }
             }
             
-            # Se por acaso o método WMI falhar, usa o diskpart offline/online como fallback de segurança
+            # 2. Tenta desmontar via API MSFT_Volume (se o anterior falhar)
+            if (-not $dismounted) {
+                $msftVol = Get-CimInstance -Namespace Root/Microsoft/Windows/Storage -ClassName MSFT_Volume -Filter "DriveLetter = '$driveLetter'" -ErrorAction SilentlyContinue
+                if ($msftVol) {
+                    Write-Host "Executando desmontagem forçada via API CIM (MSFT_Volume)..." -ForegroundColor Gray
+                    $res = Invoke-CimMethod -InputObject $msftVol -MethodName Dismount -Arguments @{ Force = $true } -ErrorAction SilentlyContinue
+                    # MSFT_Volume.Dismount retorna 0 para sucesso
+                    if ($res -and $res.ReturnValue -eq 0) {
+                        $dismounted = $true
+                    }
+                }
+            }
+            
+            # 3. Fallback de segurança: offline/online via diskpart com tripla proteção de AutoPlay
             $stillExists = Get-Volume -DriveLetter $driveLetter -ErrorAction SilentlyContinue
             if (-not $dismounted -or $stillExists) {
-                Write-Host "API WMI indisponível. Tentando desmontagem alternativa..." -ForegroundColor Yellow
+                Write-Host "APIs nativas indisponíveis. Tentando desmontagem alternativa..." -ForegroundColor Yellow
+                
                 # Coloca o disco offline para fechar todas as conexões
                 "select disk $diskNumber`noffline disk" | diskpart | Out-Null
                 Start-Sleep -Seconds 1
@@ -156,20 +182,57 @@ try {
                 if (-not $stillExists) {
                     $dismounted = $true
                 }
+                
+                # Proteção 1: Desativa temporariamente o serviço ShellHWDetection (AutoPlay) do Windows
+                $serviceStopped = $false
+                try {
+                    $service = Get-Service -Name "ShellHWDetection" -ErrorAction SilentlyContinue
+                    if ($service -and $service.Status -eq 'Running') {
+                        Write-Host "Pausando temporariamente o serviço de AutoPlay..." -ForegroundColor Gray
+                        Stop-Service -Name "ShellHWDetection" -Force -ErrorAction SilentlyContinue
+                        $serviceStopped = $true
+                    }
+                } catch {}
+
+                # Proteção 2: Desativa temporariamente o AutoPlay no registro do usuário atual
+                $regPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers"
+                $oldAutoplay = $null
+                if (Test-Path $regPath) {
+                    $oldAutoplay = Get-ItemPropertyValue -Path $regPath -Name "DisableAutoplay" -ErrorAction SilentlyContinue
+                } else {
+                    New-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion" -Name "AutoplayHandlers" -Force -ErrorAction SilentlyContinue | Out-Null
+                }
+                Set-ItemProperty -Path $regPath -Name "DisableAutoplay" -Value 1 -Type DWord -ErrorAction SilentlyContinue | Out-Null
+                
                 # Liga o disco novamente para que esteja pronto no próximo uso (já liberado e sem travas)
                 "select disk $diskNumber`nonline disk" | diskpart | Out-Null
                 
-                # Fecha imediatamente qualquer janela do Explorer que tente abrir devido ao AutoPlay nos próximos 2.5 segundos
-                $startTime = Get-Date
-                while ((Get-Date) -lt $startTime.AddSeconds(2.5)) {
-                    $shell = New-Object -ComObject Shell.Application -ErrorAction SilentlyContinue
-                    if ($shell) {
-                        $shell.Windows() | Where-Object {
-                            $_.LocationURL -like "*file:///$($driveLetter):*" -or 
-                            $_.LocationName -like "*($($driveLetter):)*"
-                        } | ForEach-Object { $_.Quit() }
+                # Restaura o valor original do AutoPlay no registro
+                if ($null -ne $oldAutoplay) {
+                    Set-ItemProperty -Path $regPath -Name "DisableAutoplay" -Value $oldAutoplay -Type DWord -ErrorAction SilentlyContinue | Out-Null
+                } else {
+                    Remove-ItemProperty -Path $regPath -Name "DisableAutoplay" -ErrorAction SilentlyContinue | Out-Null
+                }
+
+                # Restaura o serviço ShellHWDetection (AutoPlay) do Windows
+                if ($serviceStopped) {
+                    Write-Host "Restaurando serviço de AutoPlay..." -ForegroundColor Gray
+                    Start-Service -Name "ShellHWDetection" -ErrorAction SilentlyContinue
+                }
+                
+                # Proteção 3: Loop ultrarrápido COM (a cada 20ms) para fechar imediatamente qualquer janela do Explorer que possa escapar
+                $shellObj = New-Object -ComObject Shell.Application -ErrorAction SilentlyContinue
+                if ($shellObj) {
+                    $startTime = Get-Date
+                    while ((Get-Date) -lt $startTime.AddSeconds(2)) {
+                        try {
+                            $shellObj.Windows() | Where-Object {
+                                $_.LocationURL -like "*file:///$($driveLetter):*" -or 
+                                $_.LocationName -like "*($($driveLetter):)*"
+                            } | ForEach-Object { $_.Quit() }
+                        } catch {}
+                        Start-Sleep -Milliseconds 20
                     }
-                    Start-Sleep -Milliseconds 50
                 }
                 
                 if (-not $dismounted) {

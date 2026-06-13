@@ -6,3 +6,5 @@
 - [x] Implementar fallback definitivo via offline/online usando `diskpart.exe`
 - [x] Implementar loop de interceptação rápida (50ms) para fechar pasta do Explorer aberta pelo AutoPlay
 - [x] Testar e validar o comportamento de ejeção com e sem concorrência de handles abertos
+- [x] Excluir explicitamente discos e partições de sistema/boot (como a unidade C:) para segurança do usuário
+- [x] Implementar tripla blindagem de AutoPlay no fallback (parada do serviço ShellHWDetection, registro DisableAutoplay e loop COM persistente a cada 20ms)

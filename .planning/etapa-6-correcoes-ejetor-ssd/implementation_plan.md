@@ -23,5 +23,13 @@ Este plano descreve as correções de compatibilidade, detecção e usabilidade 
 
 ### 4. Controle do AutoPlay (Explorador de Arquivos abrindo após ejeção)
 
-* **Problema**: Trazer o disco de volta ao estado Online no fallback força o Windows a remountá-lo, o que ativa o AutoPlay e abre a pasta do SSD na tela, dando a falsa sensação de que a ejeção falhou.
-* **Solução**: Criar um loop rápido de interceptação que, a cada 50ms (por 2.5s) após reativar o disco, busca e fecha silenciosamente qualquer janela de Explorador de Arquivos correspondente à letra da unidade ejetada.
+* **Problema**: Trazer o disco de volta ao estado Online no fallback de desmontagem força o Windows a remontá-lo, o que ativa o AutoPlay e abre a pasta do SSD na tela, dando a falsa sensação de que a ejeção falhou e causando incômodo visual.
+* **Solução**: Implementar uma **tripla blindagem de AutoPlay** durante o fallback do Diskpart:
+  1. Pausar temporariamente o serviço do sistema de AutoPlay do Windows (`ShellHWDetection`) durante o comando online.
+  2. Modificar o registro do usuário (`DisableAutoplay = 1`) para inibir a ativação automática.
+  3. Criar um loop ultrarrápido (a cada 20ms por 2 segundos) usando um único objeto COM do shell que busca e encerra silenciosamente qualquer janela do Explorer que tente abrir para a unidade.
+
+### 5. Exclusão de Discos do Sistema e Boot (Segurança)
+
+* **Problema**: A detecção robusta de UASP/SCSI podia erroneamente qualificar o SSD interno principal do sistema (onde o Windows e o próprio repositório rodam, normalmente a unidade C:) como um disco de armazenamento externo removível, listando-o no menu de ejeção.
+* **Solução**: Inserir validações explícitas que consultam `$partition.IsSystem`, `$partition.IsBoot`, `$disk.IsSystem` e `$disk.IsBoot`. Se qualquer uma dessas propriedades for verdadeira, o drive é ignorado e nunca listado no painel, impedindo ejeções acidentais e desestabilizações no sistema.
