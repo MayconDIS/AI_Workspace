@@ -32,6 +32,7 @@ $Opt9 = if ($Language -eq "en") { "Manage Screen Layouts (Workspace)" } else { "
 $Opt10 = if ($Language -eq "en") { "System Optimizer (Safe)" } else { "Otimizador de Sistema (Seguro)" }
 $Opt11 = if ($Language -eq "en") { "System Repair (SFC/DISM)" } else { "Reparo do Sistema (SFC/DISM)" }
 $Opt12 = if ($Language -eq "en") { "Manage Power Plans" } else { "Gerenciar Planos de Energia" }
+$Opt13 = if ($Language -eq "en") { "Eject External Storage (SSD/USB)" } else { "Ejetar Armazenamento Externo (SSD/USB)" }
 
 $Opt0 = if ($Language -eq "en") { "Exit Panel" } else { "Sair do Painel" }
 
@@ -152,6 +153,7 @@ function Show-Menu {
         Write-MenuLine "10" $Opt10
         Write-MenuLine "11" $Opt11
         Write-MenuLine "12" $Opt12
+        Write-MenuLine "13" $Opt13
         Write-BoxText ""
         Write-BoxDivider
         Write-MenuLine "0" $Opt0 "Red" "DarkGray"
@@ -176,6 +178,7 @@ function Show-Menu {
             '10' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\otimizador-windows.ps1" }
             '11' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\reparar-sistema.ps1" }
             '12' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\gerenciar-energia.ps1" -Language $Language }
+            '13' { powershell -NoLogo -ExecutionPolicy Bypass -File "$PSScriptRoot\eject_drive.ps1" }
             '0' { break }
             default { 
                 Write-Host $ErrInvalid -ForegroundColor Red

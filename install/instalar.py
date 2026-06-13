@@ -28,8 +28,9 @@ def install():
     gray = "\033[90m"
     reset = "\033[0m"
     
-    # 1. Paths
     system_drive = os.environ.get('SystemDrive', 'C:')
+    if not system_drive.endswith('\\'):
+        system_drive += '\\'
     install_dir = os.path.join(system_drive, 'AI_Workspace')
     
     # Find current project root directory (parent of 'install')
@@ -43,19 +44,21 @@ def install():
     if current_dir != install_dir:
         print(f"\n{gray}[*] Copiando arquivos do workspace...{reset}")
         try:
-            if not os.path.exists(install_dir):
-                os.makedirs(install_dir)
+            # Remove a versão antiga completamente para garantir uma instalação limpa
+            if os.path.exists(install_dir):
+                print(f"      -> Removendo versao antiga em {install_dir}...")
+                shutil.rmtree(install_dir)
+            
+            os.makedirs(install_dir)
             
             # Copy items ignoring .git and install folder
             ignored = shutil.ignore_patterns('.git', 'install', '__pycache__')
             for item in os.listdir(current_dir):
                 s = os.path.join(current_dir, item)
                 d = os.path.join(install_dir, item)
-                if item in ['.git', 'install', '__pycache__']:
+                if item in ['.git', 'install', '__pycache__', 'AI_Workspace']:
                     continue
                 if os.path.isdir(s):
-                    if os.path.exists(d):
-                        shutil.rmtree(d)
                     shutil.copytree(s, d, ignore=ignored)
                 else:
                     shutil.copy2(s, d)
