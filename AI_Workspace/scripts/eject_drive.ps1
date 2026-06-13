@@ -16,13 +16,28 @@ Write-Host "==========================================" -ForegroundColor Cyan
 
 # 1. Buscar volumes USB conectados (Fixed ou Removable)
 Write-Host "Buscando dispositivos USB conectados..." -ForegroundColor Gray
-$usbDrives = Get-Volume | Where-Object {
-    $_.DriveLetter -and 
-    (($_.DriveType -eq 'Fixed' -or $_.DriveType -eq 'Removable') -and 
-    (Get-Disk -Number (Get-Partition -DriveLetter $_.DriveLetter).DiskNumber).BusType -eq 'USB')
-}
+$usbDrives = @(Get-Volume | Where-Object {
+    if (-not $_.DriveLetter) { return $false }
+    if ($_.DriveType -ne 'Fixed' -and $_.DriveType -ne 'Removable') { return $false }
+    
+    $partition = Get-Partition -DriveLetter $_.DriveLetter -ErrorAction SilentlyContinue
+    if (-not $partition) { return $false }
+    
+    $disk = Get-Disk -Number $partition.DiskNumber -ErrorAction SilentlyContinue
+    if (-not $disk) { return $false }
+    
+    $isUsb = ($disk.BusType -eq 'USB')
+    if (-not $isUsb) {
+        $wmiDisk = Get-CimInstance -ClassName Win32_DiskDrive -Filter "Index=$($disk.Number)" -ErrorAction SilentlyContinue
+        if ($wmiDisk -and $wmiDisk.InterfaceType -eq 'USB') {
+            $isUsb = $true
+        }
+    }
+    
+    return $isUsb
+})
 
-if (-not $usbDrives) {
+if (-not $usbDrives -or $usbDrives.Count -eq 0) {
     Write-Host "Nenhum drive USB externo com letra de unidade atribuída foi encontrado." -ForegroundColor Yellow
     Read-Host "`nPressione Enter para sair..."
     exit
@@ -32,7 +47,11 @@ Write-Host "`nDrives USB detectados:" -ForegroundColor Green
 $menu = @()
 for ($i = 0; $i -lt $usbDrives.Count; $i++) {
     $vol = $usbDrives[$i]
-    $disk = Get-Disk -Number (Get-Partition -DriveLetter $vol.DriveLetter).DiskNumber
+    $partition = Get-Partition -DriveLetter $vol.DriveLetter -ErrorAction SilentlyContinue
+    if (-not $partition) { continue }
+    $disk = Get-Disk -Number $partition.DiskNumber -ErrorAction SilentlyContinue
+    if (-not $disk) { continue }
+    
     $sizeGB = [Math]::Round($vol.Size / 1GB, 2)
     $freeGB = [Math]::Round($vol.SizeRemaining / 1GB, 2)
     Write-Host "[$($i + 1)] Unidade $($vol.DriveLetter): | Nome: $($vol.FileSystemLabel) | Formato: $($vol.FileSystem) | Tamanho: $($sizeGB) GB ($freeGB GB livres) | Modelo: $($disk.Model)"
@@ -58,6 +77,7 @@ if (-not $selected) {
 }
 
 $driveLetter = $selected.DriveLetter
+$diskNumber = $selected.DiskNumber
 Write-Host "`nTentando ejetar de forma segura a unidade ${driveLetter}:..." -ForegroundColor Cyan
 
 # Função para buscar logs de processos bloqueadores (Event 225)
@@ -112,8 +132,50 @@ try {
     if ($confirm -eq 's' -or $confirm -eq 'S') {
         Write-Host "Forçando desmontagem da unidade ${driveLetter}:..." -ForegroundColor Yellow
         try {
-            # Dismount do volume
-            Dismount-Volume -DriveLetter $driveLetter -Confirm:$false
+            $dismounted = $false
+            if (Get-Command Dismount-Volume -ErrorAction SilentlyContinue) {
+                Dismount-Volume -DriveLetter $driveLetter -Confirm:$false
+                $dismounted = $true
+            } else {
+                Write-Host "Cmdlet nativo não encontrado no PowerShell 7. Executando via compatibility engine..." -ForegroundColor Gray
+                powershell.exe -NoProfile -Command "Dismount-Volume -DriveLetter $driveLetter -Confirm:`$false"
+                if ($LASTEXITCODE -eq 0) {
+                    $dismounted = $true
+                }
+            }
+            
+            # Se falhou ou o volume ainda estiver lá, tenta desmontar forçando o disco offline e depois online via diskpart
+            $stillExists = Get-Volume -DriveLetter $driveLetter -ErrorAction SilentlyContinue
+            if (-not $dismounted -or $stillExists) {
+                Write-Host "Tentando desmontagem alternativa..." -ForegroundColor Yellow
+                # Coloca o disco offline para fechar todas as conexões
+                "select disk $diskNumber`noffline disk" | diskpart | Out-Null
+                Start-Sleep -Seconds 1
+                $stillExists = Get-Volume -DriveLetter $driveLetter -ErrorAction SilentlyContinue
+                if (-not $stillExists) {
+                    $dismounted = $true
+                }
+                # Liga o disco novamente para que esteja pronto no próximo uso (já liberado e sem travas)
+                "select disk $diskNumber`nonline disk" | diskpart | Out-Null
+                
+                # Fecha imediatamente qualquer janela do Explorer que tente abrir devido ao AutoPlay nos próximos 2.5 segundos
+                $startTime = Get-Date
+                while ((Get-Date) -lt $startTime.AddSeconds(2.5)) {
+                    $shell = New-Object -ComObject Shell.Application -ErrorAction SilentlyContinue
+                    if ($shell) {
+                        $shell.Windows() | Where-Object {
+                            $_.LocationURL -like "*file:///$($driveLetter):*" -or 
+                            $_.LocationName -like "*($($driveLetter):)*"
+                        } | ForEach-Object { $_.Quit() }
+                    }
+                    Start-Sleep -Milliseconds 50
+                }
+                
+                if (-not $dismounted) {
+                    throw "O volume continua montado."
+                }
+            }
+            
             Write-Host "Volume desmontado com sucesso! Agora você pode desconectar o SSD externo com segurança." -ForegroundColor Green
         } catch {
             Write-Host "Falha ao forçar a desmontagem do volume: $_" -ForegroundColor Red
