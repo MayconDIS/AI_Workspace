@@ -85,3 +85,13 @@ The central console panel was designed to be aesthetically premium, durable, and
 * **Dynamic Borders**: Uses a padding calculation algorithm to dynamically align Unicode box-drawing borders (`┌ ─ ┐ │ └ ┘`) and titles to a precise 56-character width, regardless of text length or selected language.
 * **Universal Font Compatibility**: Box characters and files were saved with **UTF-8 with BOM** encoding and use classic symbols that prevent rendering issues on legacy consoles using bitmap fonts (Raster Fonts).
 * **Execution Independence**: Each child script is launched isolated in a dedicated PowerShell process. This way, pressing `Ctrl+C` in a tool will not crash the main menu, returning you cleanly to the dashboard.
+
+---
+
+## 📄 License
+
+Released under the **MIT License** — see the [`LICENSE`](LICENSE) file for the full text.
+
+In practice: you may use, copy, modify, merge, publish, distribute and sublicense this software,
+including for commercial purposes, as long as you keep the copyright notice and the license text.
+The software is provided "as is", without warranty of any kind.

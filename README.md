@@ -85,3 +85,13 @@ O painel central de console foi projetado para ser esteticamente premium, duráv
 * **Bordas Dinâmicas**: Utiliza um algoritmo que calcula o preenchimento de espaços (`padding`) de forma dinâmica, garantindo que as bordas de desenho de caixa Unicode (`┌ ─ ┐ │ └ ┘`) e títulos alinhem-se sempre com precisão *pixel-perfect* de 56 caracteres de largura, independente do idioma ou comprimento do texto.
 * **Compatibilidade Universal de Fontes**: Os caracteres de caixa e os arquivos foram salvos com codificação **UTF-8 com BOM** e usam símbolos clássicos que evitam quebras de layout e renderização em consoles usando fontes bitmap legado (Raster Fonts).
 * **Independência de Execução**: Cada script secundário é iniciado de forma isolada em um processo PowerShell dedicado. Com isso, interromper uma tarefa usando `Ctrl+C` não derruba o menu principal, retornando você de forma limpa ao painel central.
+
+---
+
+## 📄 Licença
+
+Distribuído sob a **Licença MIT** — veja o arquivo [`LICENSE`](LICENSE) para o texto completo.
+
+Na prática: você pode usar, copiar, modificar, mesclar, publicar, distribuir e sublicenciar este
+software, inclusive para fins comerciais, desde que mantenha o aviso de copyright e o texto da
+licença. O software é fornecido "como está", sem garantias.
